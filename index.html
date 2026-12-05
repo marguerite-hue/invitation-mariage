@@ -137,7 +137,7 @@
 
   /* ---------- section: countdown in the floral frame ---------- */
   .sec { position:relative; width:100%; background:#f2f1eb; }
-  .sec-count { padding:120px 0 110px; display:flex; justify-content:center; }
+  .sec-count { padding:0 0 110px; display:flex; justify-content:center; }
   .frame { position:relative; width:min(84vw,372px); aspect-ratio:1047/1489; }
   .frame > img { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
   .frame .in { position:absolute; left:17%; right:17%; top:17%; bottom:21%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--olive); }
@@ -288,23 +288,6 @@
 </div>
 
 
-<!-- section 2: countdown (target date comes from data-date) -->
-<section class="sec sec-count" id="count" data-date="2027-09-11T16:00:00">
-  <div class="frame">
-    <img src="img/frame.png" alt="">
-    <div class="in">
-      <p class="count-kicker reveal">Plus que</p>
-      <div class="count-grid reveal" style="transition-delay:.2s">
-        <div><b id="cD">0</b><small>jours</small></div>
-        <div><b id="cH">0</b><small>heures</small></div>
-        <div><b id="cM">0</b><small>minutes</small></div>
-        <div><b id="cS">0</b><small>secondes</small></div>
-      </div>
-      <h3 class="count-title reveal" style="transition-delay:.3s" id="countTitle">avant le grand jour</h3>
-    </div>
-  </div>
-</section>
-
 <!-- section 3: our story -->
 <section class="sec sec-story" id="story">
   <div class="story-sky" aria-hidden="true"><div class="row"><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""></div></div>
@@ -364,6 +347,23 @@
   <p class="dress-kicker reveal" style="transition-delay:.1s">Tenue de soirée</p>
   <img class="dress-img reveal" style="transition-delay:.2s" src="img/dresscode.png" alt="">
   <p class="dress-text reveal" style="transition-delay:.15s">Sous le ciel de Provence, venez dans la tenue dont vous avez rêvé, et dansez jusqu’à la dernière étoile. Nos couleurs : vert olive, pêche, crème et ocre.</p>
+</section>
+
+<!-- section 2: countdown (target date comes from data-date) -->
+<section class="sec sec-count" id="count" data-date="2027-09-11T16:00:00">
+  <div class="frame">
+    <img src="img/frame.png" alt="">
+    <div class="in">
+      <p class="count-kicker reveal">Plus que</p>
+      <div class="count-grid reveal" style="transition-delay:.2s">
+        <div><b id="cD">0</b><small>jours</small></div>
+        <div><b id="cH">0</b><small>heures</small></div>
+        <div><b id="cM">0</b><small>minutes</small></div>
+        <div><b id="cS">0</b><small>secondes</small></div>
+      </div>
+      <h3 class="count-title reveal" style="transition-delay:.3s" id="countTitle">avant le grand jour</h3>
+    </div>
+  </div>
 </section>
 
 <!-- section 7: conclusion -->
