@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#9bbfe8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Fresco demo (clone)</title>
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -419,12 +422,24 @@
     // 3D shadow: the flap's own rotation, projected onto the envelope plane along a light direction (from top-left-front)
     E($('castB'), [{ transform:'translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(0deg)' }, { transform:'translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(180deg)' }], 0, 4.4, 'cubic-bezier(.45,0,.4,1)');
     // flap flips open
-    E($('flap'), [{ transform:'rotateX(0deg)' }, { transform:'rotateX(-180deg)' }], 0, 4.4, 'cubic-bezier(.45,0,.4,1)');
+    E($('flap'), [{ transform:'rotateX(0deg)', opacity:1 }, { opacity:1, offset:.42 }, { opacity:0, offset:.72 }, { transform:'rotateX(-180deg)', opacity:0 }], 0, 4.4, 'cubic-bezier(.45,0,.4,1)');
     // bottom of the envelope leaves at full opacity: long slow ease-in, then a steady speed until it is off-screen
+    // the bottom of the envelope slides away: a copy with a feathered top edge takes over (cross-fade) so the V-shaped cut is never seen sliding
+    const bodyF = $('body').cloneNode(true); bodyF.removeAttribute('id'); bodyF.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    bodyF.style.cssText += ';opacity:0;-webkit-mask-image:linear-gradient(to bottom,transparent 34%,#000 70%);mask-image:linear-gradient(to bottom,transparent 34%,#000 70%);pointer-events:none';
+    $('body').after(bodyF);
+    const slide = [
+      { transform:'translateY(0)', easing:'cubic-bezier(.11,0,.5,0)', offset:0 },
+      { transform:'translateY(26.25%)', easing:'linear', offset:.4 },
+      { transform:'translateY(105%)', offset:1 }
+    ];
+    E(bodyF, slide.map(k => Object.assign({}, k)), 1.5, 2.7, 'linear');
+    bodyF.animate([{ opacity:0 }, { opacity:1, offset:.1 }, { opacity:1 }], { duration:2700, delay:1500, fill:'both', easing:'linear' });
     E($('body'), [
       { transform:'translateY(0)', opacity:1, easing:'cubic-bezier(.11,0,.5,0)', offset:0 },
-      { transform:'translateY(26.25%)', opacity:1, easing:'linear', offset:.4 },
-      { transform:'translateY(105%)', opacity:1, offset:1 }
+      { opacity:0, offset:.1 },
+      { transform:'translateY(26.25%)', opacity:0, easing:'linear', offset:.4 },
+      { transform:'translateY(105%)', opacity:0, offset:1 }
     ], 1.5, 2.7, 'linear').onfinish = () => { env.style.display = 'none'; document.documentElement.classList.remove('lock'); armHint(); };
     hero.classList.add('live');
     setTimeout(() => hero.classList.add('sway'), 3800);
