@@ -2,15 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9bbfe8">
 <title>Fresco demo (clone)</title>
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root { --olive:#6c7510; --cream:#efe6d6; }
   * { box-sizing: border-box; }
   html.lock, html.lock body { overflow:hidden; height:100% }
+  /* canvas colour behind the browser bars: sky at the top, sea at the bottom, never the cream page colour */
+  html { background:#f2f1eb linear-gradient(#a3c4ea,#a3c4ea) top / 100% 200px no-repeat }
+  html.lock { background:linear-gradient(#a3c4ea 0%, #a3c4ea 40%, #3f7dbb 100%) }
   html, body { margin:0; min-height:100%; background:#f2f1eb; overflow-x:hidden; overflow-y:auto; font-family:"Antic Didone", serif; color:var(--olive); }
-  .stage { position:relative; width:100vw; height:100vh; overflow:hidden; }
+  .stage { position:relative; width:100vw; height:100vh; height:100lvh; overflow:hidden; }
 
   /* ---------- hero (always underneath) ---------- */
   .hero { position:absolute; inset:0; overflow:hidden; background:linear-gradient(#8fb4e3 0%, #cfdff0 22%, #f3e4c6 42%, #a9c6e6 62%, #2f6fb0 82%, #2b5f9c 100%); }
@@ -51,7 +55,7 @@
   @keyframes leaf-breathe { 0%,40% { opacity:1; filter:blur(0) } 52%,62% { opacity:0; filter:blur(1.6px) } 74%,100% { opacity:1; filter:blur(0) } }
 
   /* ---------- envelope overlay ---------- */
-  .env { position:fixed; inset:0; z-index:50; cursor:pointer; perspective:1100px; perspective-origin:50% 0; overflow:hidden }
+  .env { position:fixed; top:0; left:0; right:0; bottom:auto; height:100vh; height:100lvh; z-index:50; cursor:pointer; perspective:1100px; perspective-origin:50% 0; overflow:hidden }
   .env > .layer { position:absolute; inset:0 }
   .paper-bg { background:transparent }
   .body { transform-origin:50% 100% }
