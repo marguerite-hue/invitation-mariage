@@ -179,10 +179,12 @@
 
   /* resting state of the shadows = first keyframe of the opening animation, so nothing jumps when you click */
   #cast, #castB { transform:translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(0deg) }
-  #castImg { filter:brightness(0) blur(12px); opacity:0.26 }
-  #castImg2 { filter:brightness(0) blur(45px); opacity:0.13 }
-  #castImgB { filter:brightness(0) blur(21px); opacity:0.13 }
-  #castImg2B { filter:brightness(0) blur(60px); opacity:0.078 }
+  #castImg { filter:brightness(0) blur(18px); opacity:0.26 }
+  #castImg2 { filter:brightness(0) blur(60px); opacity:0.13 }
+  #castImgB { filter:brightness(0) blur(30px); opacity:0.13 }
+  #castImg2B { filter:brightness(0) blur(72px); opacity:0.078 }
+  /* GPU layers: only transform/opacity animate during the opening (iOS Safari stutters on animated blur filters) */
+  #cast, #castB, .env .flap, .env .body, #castImg, #castImg2, #castImgB, #castImg2B { will-change:transform,opacity }
 
   /* ---------- section: celebration (venue) ---------- */
   .sec-venue { background:transparent; padding:0 0 110px; margin-top:-80px; position:relative; z-index:1; text-align:center; color:#fff; overflow:hidden }
@@ -381,38 +383,38 @@
 
     // shadow of the flap projected on the envelope front: tight + dark at rest, longer/softer/fainter as the flap rises
     E($('castImg'), [
-      { filter:'brightness(0) blur(12px)', opacity:0.26, offset:0 },
-      { filter:'brightness(0) blur(15px)', opacity:0.26, offset:0.05 },
-      { filter:'brightness(0) blur(21px)', opacity:0.234, offset:0.25 },
-      { filter:'brightness(0) blur(30px)', opacity:0.104, offset:0.4 },
-      { filter:'brightness(0) blur(39px)', opacity:0.0, offset:0.48 },
-      { filter:'brightness(0) blur(39px)', opacity:0.0, offset:1 }
+      { opacity:0.26, offset:0 },
+      { opacity:0.26, offset:0.05 },
+      { opacity:0.234, offset:0.25 },
+      { opacity:0.104, offset:0.4 },
+      { opacity:0.0, offset:0.48 },
+      { opacity:0.0, offset:1 }
     ], 0, 4.4, 'linear');
     E($('castImg2'), [
-      { filter:'brightness(0) blur(45px)', opacity:0.13, offset:0 },
-      { filter:'brightness(0) blur(54px)', opacity:0.143, offset:0.05 },
-      { filter:'brightness(0) blur(72px)', opacity:0.13, offset:0.25 },
-      { filter:'brightness(0) blur(90px)', opacity:0.052, offset:0.4 },
-      { filter:'brightness(0) blur(105px)', opacity:0.0, offset:0.48 },
-      { filter:'brightness(0) blur(105px)', opacity:0.0, offset:1 }
+      { opacity:0.13, offset:0 },
+      { opacity:0.143, offset:0.05 },
+      { opacity:0.13, offset:0.25 },
+      { opacity:0.052, offset:0.4 },
+      { opacity:0.0, offset:0.48 },
+      { opacity:0.0, offset:1 }
     ], 0, 4.4, 'linear');
     // 3D shadow: the flap's own rotation, projected onto the envelope plane along a light direction (from top-left-front)
     E($('cast'), [{ transform:'translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(0deg)' }, { transform:'translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(180deg)' }], 0, 4.4, 'cubic-bezier(.45,0,.4,1)');
     E($('castImgB'), [
-      { filter:'brightness(0) blur(21px)', opacity:0.13, offset:0 },
-      { filter:'brightness(0) blur(27px)', opacity:0.13, offset:0.06 },
-      { filter:'brightness(0) blur(42px)', opacity:0.078, offset:0.16 },
-      { filter:'brightness(0) blur(57px)', opacity:0.026, offset:0.26 },
-      { filter:'brightness(0) blur(66px)', opacity:0.0, offset:0.34 },
-      { filter:'brightness(0) blur(66px)', opacity:0.0, offset:1 }
+      { opacity:0.13, offset:0 },
+      { opacity:0.13, offset:0.06 },
+      { opacity:0.078, offset:0.16 },
+      { opacity:0.026, offset:0.26 },
+      { opacity:0.0, offset:0.34 },
+      { opacity:0.0, offset:1 }
     ], 0, 4.4, 'linear');
     E($('castImg2B'), [
-      { filter:'brightness(0) blur(60px)', opacity:0.078, offset:0 },
-      { filter:'brightness(0) blur(72px)', opacity:0.078, offset:0.06 },
-      { filter:'brightness(0) blur(90px)', opacity:0.046, offset:0.16 },
-      { filter:'brightness(0) blur(108px)', opacity:0.013, offset:0.26 },
-      { filter:'brightness(0) blur(120px)', opacity:0.0, offset:0.34 },
-      { filter:'brightness(0) blur(120px)', opacity:0.0, offset:1 }
+      { opacity:0.078, offset:0 },
+      { opacity:0.078, offset:0.06 },
+      { opacity:0.046, offset:0.16 },
+      { opacity:0.013, offset:0.26 },
+      { opacity:0.0, offset:0.34 },
+      { opacity:0.0, offset:1 }
     ], 0, 4.4, 'linear');
     // 3D shadow: the flap's own rotation, projected onto the envelope plane along a light direction (from top-left-front)
     E($('castB'), [{ transform:'translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(0deg)' }, { transform:'translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(180deg)' }], 0, 4.4, 'cubic-bezier(.45,0,.4,1)');
@@ -421,8 +423,8 @@
     // bottom of the envelope leaves at full opacity: long slow ease-in, then a steady speed until it is off-screen
     E($('body'), [
       { transform:'translateY(0)', opacity:1, easing:'cubic-bezier(.11,0,.5,0)', offset:0 },
-      { transform:'translateY(26.25%)', opacity:0, easing:'linear', offset:.4 },
-      { transform:'translateY(105%)', opacity:0, offset:1 }
+      { transform:'translateY(26.25%)', opacity:1, easing:'linear', offset:.4 },
+      { transform:'translateY(105%)', opacity:1, offset:1 }
     ], 1.5, 2.7, 'linear').onfinish = () => { env.style.display = 'none'; document.documentElement.classList.remove('lock'); armHint(); };
     hero.classList.add('live');
     setTimeout(() => hero.classList.add('sway'), 3800);
