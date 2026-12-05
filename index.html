@@ -188,7 +188,9 @@
   #cast, #castB { transform:translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(0deg) }
   /* GPU layers: only transform/opacity animate during the opening (iOS Safari stutters on animated blur filters) */
   /* 3D: the flap darkens as it turns away from the light */
-  .flap .shade { position:absolute; inset:0; opacity:0; background:linear-gradient(to bottom, rgba(255,255,255,.0) 0%, rgba(25,14,4,.55) 100%); -webkit-mask:url(img/flap.png) center/100% 100% no-repeat; mask:url(img/flap.png) center/100% 100% no-repeat }
+  .flap .shade { position:absolute; inset:0; opacity:0; background:linear-gradient(to bottom, rgba(255,255,255,.0) 0%, rgba(25,14,4,.4) 100%); -webkit-mask:url(img/flap.png) center/100% 100% no-repeat; mask:url(img/flap.png) center/100% 100% no-repeat }
+  /* no shadow cast on the bottom piece of the envelope: it brought back the visible edge */
+  .env .layer.cast { display:none }
   #cast, #castB, .env .flap, .env .body { will-change:transform,opacity }
   #castImg { filter:brightness(0) blur(12px); opacity:0.26 }
   #castImg2 { filter:brightness(0) blur(45px); opacity:0.13 }
