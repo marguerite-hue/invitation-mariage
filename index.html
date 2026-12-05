@@ -137,7 +137,7 @@
 
   /* ---------- section: countdown in the floral frame ---------- */
   .sec { position:relative; width:100%; background:#f2f1eb; }
-  .sec-count { padding:56px 0 30px; --cd:#ee732d; display:flex; justify-content:center; }
+  .sec-count { padding:56px 0 30px; --cd:#eeaa89; display:flex; justify-content:center; }
   .frame { position:relative; width:min(70%,500px); aspect-ratio:1047/1489; container-type:inline-size; }
   .frame > img { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
   .frame .in { position:absolute; left:17%; right:17%; top:17%; bottom:21%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--olive); }
@@ -188,7 +188,7 @@
   #cast, #castB { transform:translateY(6px) matrix3d(1,0,0,0, 0,1,0,0, 0.1,0.8,0.001,0, 0,0,0,1) rotateX(0deg) }
   /* GPU layers: only transform/opacity animate during the opening (iOS Safari stutters on animated blur filters) */
   /* small shadow under the closed flap so the envelope reads as openable */
-  #flapImg { filter:drop-shadow(0 8px 10px rgba(35,25,15,.55)) }
+  #flapImg { filter:drop-shadow(0 10px 16px rgba(35,25,15,.32)) }
   #cast, #castB, .env .flap, .env .body, .shl { will-change:transform,opacity }
   .shl { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0 }
 
@@ -250,7 +250,7 @@
   .frame .in .count-kicker { font-size:clamp(26px,8vw,38px); margin:0 0 22px; color:var(--cd) }
   .count-grid { grid-template-columns:repeat(4,1fr); gap:0; width:100% }
   .count-grid div { position:relative }
-  .count-grid div + div::before { content:""; position:absolute; left:0; top:12%; bottom:12%; width:1px; background:rgba(238,115,45,.35) }
+  .count-grid div + div::before { content:""; position:absolute; left:0; top:12%; bottom:12%; width:1px; background:rgba(238,170,137,.45) }
   .count-grid b { font-size:clamp(30px,10vw,52px); color:var(--cd) }
   .count-grid small { margin-top:8px; font-size:clamp(7px,2.1vw,10px); letter-spacing:.22em; color:var(--cd) }
   .frame .in .count-title { margin:26px 0 0; font-size:clamp(8px,2.4vw,11px); letter-spacing:.3em; color:var(--cd) }
@@ -405,8 +405,8 @@
     const SH = [
       { parent:'castB', levels:[60,90,108,120], kf:[[0,60,.078],[.06,72,.078],[.16,90,.046],[.26,108,.013],[.34,120,0],[1,120,0]] },
       { parent:'castB', levels:[21,42,57,66],   kf:[[0,21,.13],[.06,27,.13],[.16,42,.078],[.26,57,.026],[.34,66,0],[1,66,0]] },
-      { parent:'cast',  levels:[45,72,90,105],  kf:[[0,45,.13],[.05,54,.143],[.25,72,.13],[.4,90,.052],[.48,105,0],[1,105,0]] },
-      { parent:'cast',  levels:[12,21,30,39],   kf:[[0,12,.26],[.05,15,.26],[.25,21,.234],[.4,30,.104],[.48,39,0],[1,39,0]] }
+      { parent:'cast',  levels:[45,72,90,105],  kf:[[0,45,.21],[.05,54,.23],[.25,72,.21],[.4,90,.085],[.48,105,0],[1,105,0]] },
+      { parent:'cast',  levels:[12,21,30,39],   kf:[[0,12,.4],[.05,15,.4],[.25,21,.37],[.4,30,.17],[.48,39,0],[1,39,0]] }
     ];
     SH.forEach(sh => {
       const w = b => { const L = sh.levels, o = L.map(() => 0); if (b <= L[0]) { o[0] = 1; return o; } if (b >= L[L.length - 1]) { o[L.length - 1] = 1; return o; }
