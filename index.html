@@ -433,8 +433,8 @@
       { transform:'translateY(105%)', offset:1 }
     ], 1.5, 2.7, 'linear').onfinish = () => { env.style.display = 'none'; document.documentElement.classList.remove('lock'); document.documentElement.classList.add('opened'); armHint(); };
     hero.classList.add('live');
-    setTimeout(() => hero.classList.add('sway'), 3800);
-    setTimeout(() => heroText.classList.add('on'), 4100);
+    setTimeout(() => hero.classList.add('sway'), 2200);
+    setTimeout(() => heroText.classList.add('on'), 2900);
   }
   function finish() { document.documentElement.classList.add('opened'); hero.classList.add('live'); hero.classList.add('sway'); heroText.classList.add('on'); armHint(); }
   // discreet scroll hint: appears after 2 s without any action, disappears as soon as the visitor interacts
