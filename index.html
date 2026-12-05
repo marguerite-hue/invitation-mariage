@@ -207,7 +207,7 @@
   .venue-tail { height:110px; background:var(--paper) }
   .venue-kicker { font-size:10px; letter-spacing:.34em; text-transform:uppercase; margin:0 0 8px; opacity:.85 }
   .venue-title { font-family:"Amoresa","Great Vibes",cursive; font-synthesis:none; font-weight:400; font-size:clamp(36px,10.5vw,52px); line-height:1.1; margin:0 0 26px }
-  .venue-img { display:block; width:min(145%,1200px); margin:0 0 0 calc((100% - min(145%,1200px)) / 2); height:auto; position:relative }
+  .venue-img { display:block; width:min(175%,1450px); margin:0 0 0 calc((100% - min(175%,1450px)) / 2); height:auto; position:relative }
   .venue-card { color:#fff; width:min(100%,520px); margin:0 auto; padding:0 30px }
   .venue-place { font-size:11px; letter-spacing:.3em; text-transform:uppercase; margin:0 0 6px }
   .venue-when { font-size:13px; margin:0 0 22px; opacity:.9 }
@@ -263,7 +263,7 @@
   .sec-dress { background:var(--paper); padding:110px 0 110px; text-align:center; color:var(--olive); overflow:hidden }
   .dress-title { font-family:"Amoresa","Great Vibes",cursive; font-synthesis:none; font-weight:400; font-size:clamp(36px,10.5vw,52px); line-height:1.1; margin:0 }
   .dress-kicker { font-size:10px; letter-spacing:.34em; text-transform:uppercase; margin:10px 0 28px; opacity:.85 }
-  .dress-img { display:block; width:min(70%,500px); height:auto; margin:0 auto; position:relative; left:0 }
+  .dress-img { display:block; width:100%; height:auto; margin:0 auto; position:relative; left:0 }
   .dress-text { max-width:310px; margin:30px auto 0; font-size:14px; line-height:1.75; padding:0 8px }
 </style>
 </head>
@@ -449,10 +449,10 @@
       { transform:'translateY(0)', easing:'cubic-bezier(.11,0,.5,0)', offset:0 },
       { transform:'translateY(26.25%)', easing:'linear', offset:.4 },
       { transform:'translateY(105%)', offset:1 }
-    ], 1.5, 2.7, 'linear').onfinish = () => { env.style.display = 'none'; document.documentElement.classList.remove('lock'); document.documentElement.classList.add('opened'); armHint(); };
+    ], 3.3, 2.7, 'linear').onfinish = () => { env.style.display = 'none'; document.documentElement.classList.remove('lock'); document.documentElement.classList.add('opened'); armHint(); };
     hero.classList.add('live');
-    setTimeout(() => hero.classList.add('sway'), 2200);
-    setTimeout(() => heroText.classList.add('on'), 2900);
+    setTimeout(() => hero.classList.add('sway'), 4000);
+    setTimeout(() => heroText.classList.add('on'), 4700);
   }
   function finish() { document.documentElement.classList.add('opened'); hero.classList.add('live'); hero.classList.add('sway'); heroText.classList.add('on'); armHint(); }
   // discreet scroll hint: appears after 2 s without any action, disappears as soon as the visitor interacts
