@@ -189,6 +189,8 @@
   /* GPU layers: only transform/opacity animate during the opening (iOS Safari stutters on animated blur filters) */
   /* 3D: the flap darkens as it turns away from the light */
   .flap .shade { position:absolute; inset:0; opacity:0; background:linear-gradient(to bottom, rgba(255,255,255,.0) 0%, rgba(25,14,4,.55) 100%); -webkit-mask:url(img/flap.png) center/100% 100% no-repeat; mask:url(img/flap.png) center/100% 100% no-repeat }
+  /* ranunculus used as a wax seal on the tip of the flap (turns with it) */
+  .flap .seal { position:absolute; left:50%; top:51.25%; width:clamp(84px,25vw,116px); height:auto; transform:translate(-50%,-50%) rotate(-8deg); pointer-events:none; filter:drop-shadow(0 1.5px 1.5px rgba(45,22,6,.38)) drop-shadow(0 6px 7px rgba(45,22,6,.28)) drop-shadow(0 14px 16px rgba(45,22,6,.18)) }
   #cast, #castB, .env .flap, .env .body { will-change:transform,opacity }
   #castImg { filter:brightness(0) blur(12px); opacity:0.26 }
   #castImg2 { filter:brightness(0) blur(45px); opacity:0.13 }
@@ -294,7 +296,7 @@
     </div>
     <div class="layer cast"><div class="layer" id="cast"><img id="castImg2" src="img/flap.png" alt=""><img id="castImg" src="img/flap.png" alt=""></div></div>
     <div class="layer flap" id="flap">
-      <div class="face front"><img id="flapImg" src="img/flap.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block"><div class="shade" id="flapShade"></div></div>
+      <div class="face front"><img id="flapImg" src="img/flap.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block"><div class="shade" id="flapShade"></div><img class="seal" src="img/seal.png" alt=""></div>
       
     </div>
   </div>
