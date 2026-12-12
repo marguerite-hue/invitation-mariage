@@ -267,6 +267,81 @@
   .dress-kicker { font-size:10px; letter-spacing:.34em; text-transform:uppercase; margin:10px 0 28px; opacity:.85 }
   .dress-img { display:block; width:min(75%,540px); height:auto; margin:0 auto; position:relative; left:0 }
   .dress-text { max-width:310px; margin:30px auto 0; font-size:14px; line-height:1.75; padding:0 8px }
+
+  /* ================= wedding info sections (mock-up: every value marked "À RENSEIGNER" is a placeholder) ================= */
+  :root { --peach:#f0a982; --ochre:#d9a441; --line:rgba(108,117,16,.28) }
+  html { scroll-behavior:smooth }
+  .sec-x { background:var(--paper); padding:100px 24px 90px; text-align:center; color:var(--olive); scroll-margin-top:0 }
+  .sec-x .wrap { width:min(100%,520px); margin:0 auto }
+  .x-kicker { font-size:10px; letter-spacing:.34em; text-transform:uppercase; margin:0 0 10px; opacity:.85 }
+  .x-title { font-family:"Amoresa","Great Vibes",cursive; font-synthesis:none; font-weight:400; font-size:clamp(36px,10.5vw,52px); line-height:1.1; margin:0 0 18px }
+  .x-lead { font-size:14px; line-height:1.75; max-width:340px; margin:0 auto 28px }
+  .x-small { font-size:12px; line-height:1.6; opacity:.78; margin:14px auto 0; max-width:330px }
+  .tbd { display:inline-block; font-size:.82em; letter-spacing:.14em; text-transform:uppercase; padding:1px 7px; border:1px dashed rgba(108,117,16,.5); border-radius:3px; opacity:.75; line-height:1.7 }
+  .btn { display:inline-block; font:inherit; font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--olive); background:transparent; border:1px solid var(--olive); border-radius:999px; padding:12px 22px; text-decoration:none; cursor:pointer; transition:background .25s,color .25s }
+  .btn:hover { background:var(--olive); color:#fff }
+  .btn.solid { background:var(--olive); color:#fff }
+  .btn[aria-disabled="true"] { opacity:.45; pointer-events:none }
+  .quick { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:6px }
+  /* locations + trajet in the programme */
+  .places { display:grid; gap:0; width:min(calc(100% - 48px),430px); margin:0 auto 34px }
+  .place { border:1px solid var(--line); padding:22px 20px; background:rgba(255,255,255,.35) }
+  .place h3 { font-size:11px; letter-spacing:.3em; text-transform:uppercase; margin:0 0 8px }
+  .place p { margin:0 0 4px; font-size:14px; line-height:1.6 }
+  .place .btn { margin-top:12px; padding:9px 18px }
+  .trajet { padding:16px 12px; font-size:13px; font-style:italic; line-height:1.55 }
+  .trajet b { font-style:normal; font-weight:400; letter-spacing:.2em; text-transform:uppercase; font-size:10px; display:block; margin-bottom:4px }
+  .tl .t em { font-style:normal; font-size:11px; opacity:.7; letter-spacing:.04em }
+  /* hotels */
+  .hotels { display:grid; gap:14px; text-align:left; margin:0 0 26px }
+  .hotel { border:1px solid var(--line); padding:18px 18px 16px; background:rgba(255,255,255,.35) }
+  .hotel h3 { font-size:16px; margin:0 0 8px }
+  .hotel dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 14px; font-size:13px; line-height:1.5 }
+  .hotel dt { opacity:.65; letter-spacing:.14em; text-transform:uppercase; font-size:9.5px; padding-top:3px }
+  .hotel dd { margin:0 }
+  .shuttle { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 4px; margin:0 0 6px }
+  .shuttle h3 { font-size:11px; letter-spacing:.3em; text-transform:uppercase; margin:0 0 10px }
+  .shuttle p { margin:0 auto; font-size:14px; line-height:1.7; max-width:360px }
+  /* rsvp */
+  .rsvp { text-align:left; display:grid; gap:22px }
+  .field label, .field legend { display:block; font-size:10px; letter-spacing:.26em; text-transform:uppercase; margin:0 0 8px; padding:0; opacity:.85 }
+  fieldset.field { border:0; padding:0; margin:0; min-width:0 }
+  .field input[type=text], .field textarea { width:100%; font:inherit; font-size:16px; color:var(--olive); background:rgba(255,255,255,.55); border:1px solid var(--line); border-radius:3px; padding:12px 14px; outline:none }
+  .field input[type=text]:focus, .field textarea:focus { border-color:var(--olive) }
+  .field textarea { min-height:84px; resize:vertical }
+  .suggest-wrap { position:relative }
+  .suggest { list-style:none; margin:4px 0 0; padding:0; position:absolute; left:0; right:0; z-index:5; background:#fff; border:1px solid var(--line); border-radius:3px; box-shadow:0 8px 22px rgba(60,50,20,.14); overflow:hidden }
+  .suggest li { padding:12px 14px; font-size:15px; cursor:pointer }
+  .suggest li:hover, .suggest li.act { background:rgba(108,117,16,.1) }
+  .suggest li.none { cursor:default; font-size:13px; opacity:.8; line-height:1.5 }
+  .picked { display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--olive); border-radius:3px; padding:12px 14px; background:rgba(255,255,255,.55) }
+  .picked button { font:inherit; font-size:10px; letter-spacing:.2em; text-transform:uppercase; background:none; border:0; color:var(--olive); text-decoration:underline; cursor:pointer }
+  .choice { display:flex; gap:10px; flex-wrap:wrap }
+  .choice label { margin:0; flex:1 1 140px; display:flex; align-items:center; justify-content:center; text-align:center; min-height:46px; padding:10px 14px; border:1px solid var(--line); border-radius:3px; font-size:13px; letter-spacing:.04em; text-transform:none; opacity:1; cursor:pointer; background:rgba(255,255,255,.35) }
+  .choice input { position:absolute; opacity:0; pointer-events:none }
+  .choice input:checked + span { color:#fff }
+  .choice label:has(input:checked) { background:var(--olive); color:#fff; border-color:var(--olive) }
+  .field .hint { font-size:12px; line-height:1.55; opacity:.75; margin:0 0 10px; text-transform:none; letter-spacing:0 }
+  .rsvp-more { display:grid; gap:22px }
+  .rsvp-more[hidden] { display:none }
+  .rsvp .btn { justify-self:center; margin-top:4px }
+  .rsvp-done { border:1px solid var(--olive); padding:26px 20px; text-align:center; line-height:1.7; font-size:14px }
+  /* dress code palette */
+  .palette { display:flex; justify-content:center; gap:16px; margin:26px 0 4px }
+  .palette i { width:34px; height:34px; border-radius:50%; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), 0 3px 8px rgba(60,50,20,.14) }
+  .palette-cap { font-size:10px; letter-spacing:.24em; text-transform:uppercase; opacity:.75; margin:10px 0 0 }
+  /* cagnotte */
+  .sec-gift { padding-top:80px }
+  /* faq */
+  .faq { text-align:left; border-top:1px solid var(--line) }
+  .faq details { border-bottom:1px solid var(--line); padding:0 2px }
+  .faq summary { list-style:none; cursor:pointer; padding:18px 28px 18px 0; font-size:15px; line-height:1.45; position:relative }
+  .faq summary::-webkit-details-marker { display:none }
+  .faq summary::after { content:"+"; position:absolute; right:4px; top:50%; transform:translateY(-52%); font-size:20px; opacity:.7; transition:transform .25s }
+  .faq details[open] summary::after { content:"–" }
+  .faq .a { padding:0 0 18px; font-size:14px; line-height:1.7; opacity:.9 }
+  .faq .a p { margin:0 0 8px }
+  .sec-end { padding-top:50px }
 </style>
 </head>
 <body>
@@ -324,9 +399,10 @@
   <div class="story-sky" aria-hidden="true"><div class="row"><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""><img src="img/clouds.png" alt=""></div></div>
   <div class="story-body">
     <p class="story-kicker reveal">Margaux &amp; Benjamin</p>
-    <h2 class="story-title reveal" style="transition-delay:.1s">Notre histoire</h2>
-    <p class="txt reveal" style="transition-delay:.2s">Tout a commencé par un hasard, une rencontre qui n’avait rien d’extraordinaire, et qui est pourtant devenue notre plus belle évidence.</p>
-    <p class="txt reveal" style="transition-delay:.3s">Aujourd’hui, nous avons hâte de vous retrouver pour célébrer le début de notre prochain chapitre.</p>
+    <h2 class="story-title reveal" style="transition-delay:.1s">Bienvenue</h2>
+    <!-- WELCOME TEXT: provisional, to be reviewed -->
+    <p class="txt reveal" style="transition-delay:.2s">Nous sommes si heureux de vous compter parmi nous. Vous trouverez ici toutes les informations pratiques : le programme, les trajets, où dormir, et de quoi nous confirmer votre présence.</p>
+    <div class="quick reveal" style="transition-delay:.3s"><a class="btn" href="#day">Programme</a><a class="btn" href="#stay">Hébergement</a><a class="btn" href="#rsvp">RSVP</a></div>
   </div>
   <img class="story-fountain reveal" style="transition-delay:.2s" src="img/fountain.png" alt="">
 </section>
@@ -337,17 +413,16 @@
   <p class="venue-kicker reveal">Le grand jour</p>
   <h2 class="venue-title reveal" style="transition-delay:.1s">Célébration</h2>
   <div class="venue-card">
-    <p class="venue-place reveal">La Bastide du Roy</p>
+    <p class="venue-place reveal">La Bastide du Roi</p>
     <p class="venue-when reveal" style="transition-delay:.1s">Samedi 11 septembre 2027</p>
     <ul class="venue-prog reveal" style="transition-delay:.2s">
-      <li><b>16h00</b><span>Cérémonie</span></li>
-      <li><b>18h00</b><span>Cocktail &amp; photos</span></li>
-      <li><b>20h00</b><span>Dîner &amp; soirée</span></li>
+      <li><b>Cérémonie</b><span>Église, Roquebrune-Village</span></li>
+      <li><b>Réception</b><span>Bastide du Roi, Antibes</span></li>
     </ul>
   </div>
 </div>
 <div class="venue-imgwrap">
-  <img class="venue-img" src="img/venue.png" alt="La Bastide du Roy">
+  <img class="venue-img" src="img/venue.png" alt="La Bastide du Roi">
 </div>
 <div class="venue-tail"></div>
 </section>
@@ -356,27 +431,134 @@
 <section class="sec sec-day" id="day">
   <h2 class="day-title reveal">Le programme</h2>
   <p class="day-kicker reveal" style="transition-delay:.1s">Samedi 11 septembre</p>
-  <p class="day-sub reveal" style="transition-delay:.15s">Notre journée de mariage, de l’apéritif au coucher du soleil jusqu’à la dernière danse.</p>
+  <p class="day-sub reveal" style="transition-delay:.15s">Le déroulé de la journée, avec les lieux et les accès. <span class="tbd">Horaires à confirmer</span></p>
   <div class="day-dates reveal" style="transition-delay:.2s"><span>9</span><span>10</span><div class="on"><svg viewBox="0 0 46 44" aria-hidden="true"><path d="M23 43C-8 22 4 -4 23 9 42 -4 54 22 23 43Z" fill="#6c7510"/></svg><i>11</i></div><span>12</span><span>13</span></div>
+  <div class="places">
+    <div class="place reveal"><h3>La cérémonie</h3><p>Église, Roquebrune-Village</p><p><span class="tbd">adresse précise à renseigner</span></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%A9glise+Roquebrune-Village">Itinéraire</a></div>
+    <div class="trajet reveal"><b>Trajet</b>Environ 40 minutes de route entre l’église et la réception.</div>
+    <div class="place reveal"><h3>La réception</h3><p>La Bastide du Roi, Antibes</p><p><span class="tbd">adresse précise à renseigner</span></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Bastide+du+Roi+Antibes">Itinéraire</a></div>
+  </div>
   <ol class="tl">
-    <li class="reveal"><div class="t"><small>17:00</small><b>Accueil des invités &amp; cocktail de bienvenue</b></div></li>
-    <li class="reveal"><div class="t"><small>17:30</small><b>Cérémonie</b></div></li>
-    <li class="reveal"><div class="t"><small>19:15</small><b>Cocktail</b></div></li>
-    <li class="reveal"><div class="t"><small>20:30</small><b>Dîner</b></div></li>
-    <li class="reveal"><div class="t"><small>22:30</small><b>Gâteau &amp; discours</b></div></li>
-    <li class="reveal"><div class="t"><small>23:00</small><b>Première danse</b></div></li>
-    <li class="reveal"><div class="t"><small>23:15</small><b>Soirée dansante sous les étoiles</b></div></li>
-    <li class="reveal"><div class="t"><small>02:00</small><b>Bonne nuit</b></div></li>
+    <li class="reveal"><div class="t"><small>--:--</small><b>Cérémonie</b><em>Église, Roquebrune-Village</em></div></li>
+    <li class="reveal"><div class="t"><small>--:--</small><b>Trajet vers Antibes</b><em>≈ 40 min</em></div></li>
+    <li class="reveal"><div class="t"><small>--:--</small><b>Cocktail</b><em>Bastide du Roi</em></div></li>
+    <li class="reveal"><div class="t"><small>--:--</small><b>Dîner</b><em>Bastide du Roi</em></div></li>
+    <li class="reveal"><div class="t"><small>--:--</small><b>Soirée dansante</b><em>Bastide du Roi</em></div></li>
   </ol>
 </section>
 
 
-<!-- section 6: dress code -->
+
+<!-- section: hébergement & transports -->
+<section class="sec sec-x" id="stay">
+  <div class="wrap">
+    <p class="x-kicker reveal">Se loger &amp; se déplacer</p>
+    <h2 class="x-title reveal" style="transition-delay:.1s">Hébergement</h2>
+    <p class="x-lead reveal" style="transition-delay:.15s">Une petite sélection d’hôtels à Antibes, pour dormir près de la réception. Les tarifs négociés et codes promo seront ajoutés dès que nous les aurons.</p>
+    <!-- HOTELS: edit the hotels list in the script at the bottom (const HOTELS). Number of hotels is not decided yet. -->
+    <div class="hotels" id="hotels"></div>
+    <div class="shuttle reveal">
+      <h3>Navettes</h3>
+      <p>Deux navettes pourront vous être proposées : de la gare à l’église, et de la réception vers le centre d’Antibes après la fête. <span class="tbd">Hôtels desservis, points de dépose et horaires : à confirmer</span> selon vos réponses au formulaire.</p>
+      <p class="x-small">Des questions ? <a href="#faq" style="color:inherit">Voir la FAQ transports</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- section: RSVP -->
+<section class="sec sec-x" id="rsvp">
+  <div class="wrap">
+    <p class="x-kicker reveal">Réponse souhaitée avant le <span class="tbd">date limite à définir</span></p>
+    <h2 class="x-title reveal" style="transition-delay:.1s">RSVP</h2>
+    <p class="x-lead reveal" style="transition-delay:.15s">Dites-nous si vous serez des nôtres. Commencez par taper votre nom.</p>
+    <form class="rsvp reveal" id="rsvpForm" style="transition-delay:.2s" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="gName">Votre nom</label>
+        <div class="suggest-wrap" id="gWrap">
+          <input type="text" id="gName" placeholder="Prénom Nom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gList" enterkeyhint="search">
+          <ul class="suggest" id="gList" role="listbox" hidden></ul>
+        </div>
+        <div class="picked" id="gPicked" hidden><span id="gPickedName"></span><button type="button" id="gChange">Changer</button></div>
+      </div>
+      <div class="rsvp-more" id="rsvpMore" hidden>
+        <fieldset class="field">
+          <legend>Serez-vous présent(e) ?</legend>
+          <div class="choice">
+            <label><input type="radio" name="attend" value="oui"><span>Avec grand plaisir</span></label>
+            <label><input type="radio" name="attend" value="non"><span>Je ne pourrai pas</span></label>
+          </div>
+        </fieldset>
+        <div class="rsvp-more" id="yesBlock" hidden>
+          <div class="field">
+            <label for="diet">Restrictions alimentaires</label>
+            <p class="hint">Allergies, régime végétarien, sans gluten… <span class="tbd">informations traiteur à compléter</span></p>
+            <textarea id="diet" placeholder="Rien de particulier"></textarea>
+          </div>
+          <fieldset class="field">
+            <legend>Transport gare → église</legend>
+            <p class="hint">La cérémonie a lieu à l’église de Roquebrune-Village. Souhaitez-vous utiliser le transport depuis la gare ?</p>
+            <div class="choice">
+              <label><input type="radio" name="trainShuttle" value="oui"><span>Oui</span></label>
+              <label><input type="radio" name="trainShuttle" value="non"><span>Non</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Navette de retour vers Antibes</legend>
+            <p class="hint">La réception est à la Bastide du Roi, à environ 40 minutes de route de l’église. Souhaitez-vous la navette de retour vers Antibes ?</p>
+            <div class="choice">
+              <label><input type="radio" name="returnShuttle" value="oui"><span>Oui</span></label>
+              <label><input type="radio" name="returnShuttle" value="non"><span>Non</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="field">
+          <label for="note">Un mot pour nous (facultatif)</label>
+          <textarea id="note"></textarea>
+        </div>
+        <button class="btn solid" type="submit">Envoyer ma réponse</button>
+        <p class="x-small" id="rsvpErr" role="alert" hidden></p>
+      </div>
+    </form>
+    <div class="rsvp-done" id="rsvpDone" hidden></div>
+  </div>
+</section>
+
+<!-- section: dress code -->
 <section class="sec sec-dress" id="dress">
   <h2 class="dress-title reveal">Dress code</h2>
   <p class="dress-kicker reveal" style="transition-delay:.1s">Tenue de soirée</p>
   <img class="dress-img reveal" style="transition-delay:.2s" src="img/dresscode.png" alt="">
-  <p class="dress-text reveal" style="transition-delay:.15s">Sous le ciel de Provence, venez dans la tenue dont vous avez rêvé, et dansez jusqu’à la dernière étoile. Nos couleurs : vert olive, pêche, crème et ocre.</p>
+  <p class="dress-text reveal" style="transition-delay:.15s">Venez dans la tenue dans laquelle vous vous sentez bien. Voici simplement l’ambiance et la palette du mariage, à titre indicatif : rien n’est obligatoire.</p>
+  <!-- palette colours are provisional: final colours come after validation of the cards with the decorator -->
+  <div class="palette reveal" style="transition-delay:.2s" aria-hidden="true"><i style="background:#6c7510"></i><i style="background:var(--peach)"></i><i style="background:#efe6d6"></i><i style="background:var(--ochre)"></i></div>
+  <p class="palette-cap reveal">Palette indicative</p>
+</section>
+
+<!-- section: cagnotte / voyage de noces -->
+<section class="sec sec-x sec-gift" id="gift">
+  <div class="wrap">
+    <p class="x-kicker reveal">Voyage de noces</p>
+    <h2 class="x-title reveal" style="transition-delay:.1s">Merci</h2>
+    <p class="x-lead reveal" style="transition-delay:.15s">Votre présence est notre plus beau cadeau. Si vous souhaitez tout de même nous gâter, nous partirons en safari pour notre voyage de noces, et chaque participation nous aidera à faire de ce rêve un souvenir.</p>
+    <!-- GIFT LINK: put the cagnotte URL in href and remove aria-disabled (platform not chosen yet) -->
+    <div class="reveal" style="transition-delay:.2s"><a class="btn" id="giftLink" href="#" aria-disabled="true">Participer à la cagnotte</a></div>
+    <p class="x-small reveal"><span class="tbd">Lien de la cagnotte à renseigner</span></p>
+  </div>
+</section>
+
+<!-- section: FAQ -->
+<section class="sec sec-x" id="faq">
+  <div class="wrap">
+    <p class="x-kicker reveal">Logistique</p>
+    <h2 class="x-title reveal" style="transition-delay:.1s">FAQ</h2>
+    <div class="faq reveal" style="transition-delay:.15s">
+      <details><summary>Comment aller de l’église à la Bastide du Roi ?</summary><div class="a"><p>Comptez environ 40 minutes de route entre l’église de Roquebrune-Village et la Bastide du Roi, à Antibes.</p><p><span class="tbd">Organisation du trajet à confirmer</span> (navettes, covoiturage).</p></div></details>
+      <details><summary>Ai-je besoin d’une voiture ?</summary><div class="a"><p>Pas forcément : des navettes sont envisagées (gare → église, réception → Antibes). <span class="tbd">À confirmer</span> selon les réponses des invités au formulaire.</p></div></details>
+      <details><summary>Où dormir ?</summary><div class="a"><p>Nous proposons une sélection d’hôtels à Antibes, avec distance et temps de trajet jusqu’à la réception. Voir la section <a href="#stay" style="color:inherit">Hébergement</a>.</p></div></details>
+      <details><summary>Comment rentrer à Antibes après la fête ?</summary><div class="a"><p>Une navette de retour vers le centre d’Antibes est prévue si assez d’invités la souhaitent. <span class="tbd">Horaires et points de dépose à confirmer.</span></p></div></details>
+      <details><summary>Comment répondre à l’invitation ?</summary><div class="a"><p>Directement sur ce site, dans la section <a href="#rsvp" style="color:inherit">RSVP</a> : tapez votre nom et suivez les étapes.</p></div></details>
+    </div>
+  </div>
 </section>
 
 <!-- section 7: conclusion -->
@@ -386,6 +568,92 @@
   <p class="end-text reveal" style="transition-delay:.2s">Merci d’être là, de près ou de loin. Nous avons hâte de partager ce jour avec vous.</p>
   <p class="end-date reveal" style="transition-delay:.3s">11 · 09 · 2027</p>
 </section>
+
+<script>
+/* ============ wedding info sections: editable data ============ */
+// HOTELS: selection not final (do not list all 9-10). Replace the placeholders; remove a line to remove a hotel.
+const HOTELS = [
+  { name:'Hôtel n°1', address:null, distance:null, rate:null, code:null },
+  { name:'Hôtel n°2', address:null, distance:null, rate:null, code:null },
+  { name:'Hôtel n°3', address:null, distance:null, rate:null, code:null }
+];
+// GUEST LIST: PLACEHOLDER names only. Replace with the Excel list (one string per invited guest, "Prénom Nom").
+const GUESTS = ['Camille Exemple', 'Julien Exemple', 'Sophie Martin-Exemple', 'Élodie Exemple', 'Thomas Exemple'];
+// Where answers are sent (POST, JSON). Empty = mock-up mode: nothing is sent, the answer is only logged in the console.
+const RSVP_ENDPOINT = '';
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const tbd = t => `<span class="tbd">${t}</span>`;
+
+  /* ---- hotels ---- */
+  $('hotels').innerHTML = HOTELS.map(h => `<article class="hotel"><h3>${h.name}</h3><dl>
+    <dt>Adresse</dt><dd>${h.address || tbd('à renseigner')}</dd>
+    <dt>Trajet</dt><dd>${h.distance || tbd('distance / temps jusqu’à la réception : à renseigner')}</dd>
+    <dt>Tarif</dt><dd>${h.rate || tbd('tarif négocié : à renseigner')}</dd>
+    <dt>Code</dt><dd>${h.code || tbd('code promo : à renseigner')}</dd></dl></article>`).join('');
+
+  /* ---- RSVP: guest search (case/accents/word-order tolerant, no free entry) ---- */
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9\s'-]/g, ' ').replace(/[-']/g, ' ').split(/\s+/).filter(Boolean);
+  const input = $('gName'), list = $('gList'), picked = $('gPicked'), more = $('rsvpMore');
+  let chosen = null, act = -1, shown = [];
+  const search = q => {
+    const qs = norm(q); if (!qs.length) return [];
+    return GUESTS.map(g => ({ g, t: norm(g) }))
+      .filter(({ t }) => qs.every(w => t.some(x => x.startsWith(w))))
+      .slice(0, 6).map(o => o.g);
+  };
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); act = -1; };
+  const render = () => {
+    const q = input.value; shown = search(q);
+    if (!q.trim()) return close();
+    list.innerHTML = shown.length
+      ? shown.map((g, i) => `<li role="option" data-i="${i}">${g}</li>`).join('')
+      : `<li class="none">Nous ne trouvons pas ce nom dans la liste des invités. Essayez avec votre prénom seul, ou contactez-nous.</li>`;
+    list.hidden = false; input.setAttribute('aria-expanded', 'true');
+  };
+  const choose = g => {
+    chosen = g; $('gPickedName').textContent = g; picked.hidden = false; $('gWrap').hidden = true; close(); more.hidden = false;
+  };
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    const items = [...list.querySelectorAll('li[data-i]')];
+    if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); act = (act + 1) % items.length; }
+    else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); act = (act - 1 + items.length) % items.length; }
+    else if (e.key === 'Enter') { e.preventDefault(); const g = shown[act >= 0 ? act : (shown.length === 1 ? 0 : -1)]; if (g) choose(g); return; }
+    else if (e.key === 'Escape') return close();
+    else return;
+    items.forEach((li, i) => li.classList.toggle('act', i === act));
+  });
+  list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); choose(shown[+li.dataset.i]); } });
+  document.addEventListener('click', e => { if (!$('gWrap').contains(e.target)) close(); });
+  $('gChange').addEventListener('click', () => {
+    chosen = null; picked.hidden = true; $('gWrap').hidden = false; more.hidden = true; input.value = ''; input.focus();
+  });
+
+  /* ---- RSVP: conditional block + submit ---- */
+  const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
+  document.querySelectorAll('input[name="attend"]').forEach(r => r.addEventListener('change', () => { $('yesBlock').hidden = val('attend') !== 'oui'; }));
+  $('rsvpForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('rsvpErr'); err.hidden = true;
+    const attend = val('attend');
+    const fail = m => { err.textContent = m; err.hidden = false; };
+    if (!chosen) return fail('Choisissez votre nom dans la liste.');
+    if (!attend) return fail('Dites-nous si vous serez présent(e).');
+    if (attend === 'oui' && (!val('trainShuttle') || !val('returnShuttle'))) return fail('Merci de répondre aux deux questions sur les navettes.');
+    const data = { guest: chosen, attend, diet: attend === 'oui' ? $('diet').value.trim() : '', trainShuttle: attend === 'oui' ? val('trainShuttle') : null, returnShuttle: attend === 'oui' ? val('returnShuttle') : null, note: $('note').value.trim(), at: new Date().toISOString() };
+    try {
+      if (RSVP_ENDPOINT) { const r = await fetch(RSVP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
+      else console.log('RSVP (mock-up, not sent):', data);
+    } catch (_) { return fail('Un problème est survenu, merci de réessayer dans un instant.'); }
+    $('rsvpForm').hidden = true;
+    const d = $('rsvpDone');
+    d.innerHTML = (attend === 'oui' ? 'Merci ' : 'Merci, ') + chosen.split(' ')[0] + ', votre réponse est bien notée.' + (attend === 'oui' ? '<br>À très bientôt !' : '<br>Vous nous manquerez.') + (RSVP_ENDPOINT ? '' : '<br><span class="tbd">mode maquette : réponse non envoyée</span>');
+    d.hidden = false;
+  });
+})();
+</script>
 
 <script>
 (() => {
